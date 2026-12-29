@@ -1,0 +1,108 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis.css" type="text/css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis-network.min.js"> </script>
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+
+<style type="text/css">
+
+        #mynetwork {
+            width: 600px;
+            height: 600px;
+            background-color: white;
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+
+        
+
+        
+
+        
+</style>
+
+</head>
+
+<body>
+<div id = "mynetwork"></div>
+
+
+<script type="text/javascript">
+
+    // initialize global variables.
+    var edges;
+    var nodes;
+    var network; 
+    var container;
+    var options, data;
+
+    
+    // This method is responsible for drawing the graph, returns the drawn network
+    function drawGraph() {
+        var container = document.getElementById('mynetwork');
+        
+        
+
+        // parsing and collecting nodes and edges from the python
+        nodes = new vis.DataSet([{"font": {"color": "black"}, "group": 7, "id": 6070390880, "label": "measure", "level": 7, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 31}, {"font": {"color": "black"}, "group": 8, "id": 6069508832, "label": "staff", "level": 8, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 11}, {"font": {"color": "black"}, "group": 8, "id": 5763131728, "label": "staff", "level": 8, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 6}, {"font": {"color": "black"}, "group": 8, "id": 6069982336, "label": "tempo", "level": 8, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 7}, {"font": {"color": "black"}, "group": 9, "id": 6069514928, "label": "layer", "level": 9, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 8}, {"font": {"color": "black"}, "group": 10, "id": 6069513968, "label": "beam", "level": 10, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 5}, {"font": {"color": "black"}, "group": 11, "id": 5763132688, "label": "note", "level": 11, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 11, "id": 5763129184, "label": "note", "level": 11, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 9, "id": 5763122608, "label": "layer", "level": 9, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 3}, {"font": {"color": "black"}, "group": 10, "id": 6069986608, "label": "rest", "level": 10, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 9, "id": 6072716784, "label": "rend", "level": 9, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 9, "id": 6072718800, "label": "rend", "level": 9, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}]);
+        edges = new vis.DataSet([{"arrows": "to", "from": 6070390880, "id": "6070390880_measure|6069508832_staff", "to": 6069508832, "weight": 1}, {"arrows": "to", "from": 6070390880, "id": "6070390880_measure|5763131728_staff", "to": 5763131728, "weight": 1}, {"arrows": "to", "from": 6070390880, "id": "6070390880_measure|6069982336_tempo", "to": 6069982336, "weight": 1}, {"arrows": "to", "from": 6069508832, "id": "6069508832_staff|6069514928_layer", "to": 6069514928, "weight": 1}, {"arrows": "to", "from": 6069514928, "id": "6069514928_layer|6069513968_beam", "to": 6069513968, "weight": 1}, {"arrows": "to", "from": 6069513968, "id": "6069513968_beam|5763132688_note", "to": 5763132688, "weight": 1}, {"arrows": "to", "from": 6069513968, "id": "6069513968_beam|5763129184_note", "to": 5763129184, "weight": 1}, {"arrows": "to", "from": 5763131728, "id": "5763131728_staff|5763122608_layer", "to": 5763122608, "weight": 1}, {"arrows": "to", "from": 5763122608, "id": "5763122608_layer|6069986608_rest", "to": 6069986608, "weight": 1}, {"arrows": "to", "from": 6069982336, "id": "6069982336_tempo|6072716784_rend", "to": 6072716784, "weight": 1}, {"arrows": "to", "from": 6069982336, "id": "6069982336_tempo|6072718800_rend", "to": 6072718800, "weight": 1}]);
+
+        // adding nodes and edges to the graph
+        data = {nodes: nodes, edges: edges};
+
+        var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": false,
+            "type": "continuous"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+        
+        
+
+        
+
+        network = new vis.Network(container, data, options);
+	 
+        
+
+
+        
+
+        return network;
+
+    }
+
+    drawGraph();
+
+</script>
+</body>
+</html>

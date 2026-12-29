@@ -1,0 +1,108 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis.css" type="text/css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.16.1/vis-network.min.js"> </script>
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+
+<style type="text/css">
+
+        #mynetwork {
+            width: 600px;
+            height: 600px;
+            background-color: white;
+            border: 1px solid lightgray;
+            position: relative;
+            float: left;
+        }
+
+        
+
+        
+
+        
+</style>
+
+</head>
+
+<body>
+<div id = "mynetwork"></div>
+
+
+<script type="text/javascript">
+
+    // initialize global variables.
+    var edges;
+    var nodes;
+    var network; 
+    var container;
+    var options, data;
+
+    
+    // This method is responsible for drawing the graph, returns the drawn network
+    function drawGraph() {
+        var container = document.getElementById('mynetwork');
+        
+        
+
+        // parsing and collecting nodes and edges from the python
+        nodes = new vis.DataSet([{"font": {"color": "black"}, "group": 2, "id": 5765406800, "label": "meiHead", "level": 2, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 63}, {"font": {"color": "black"}, "group": 3, "id": 5766351888, "label": "fileDesc", "level": 3, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 34}, {"font": {"color": "black"}, "group": 3, "id": 6063570848, "label": "encodingDesc", "level": 3, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 10}, {"font": {"color": "black"}, "group": 3, "id": 6063562256, "label": "workList", "level": 3, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 12}, {"font": {"color": "black"}, "group": 4, "id": 6074152464, "label": "titleStmt", "level": 4, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 19}, {"font": {"color": "black"}, "group": 4, "id": 6063560816, "label": "pubStmt", "level": 4, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 10}, {"font": {"color": "black"}, "group": 5, "id": 5766433232, "label": "title", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 5, "id": 6063561152, "label": "respStmt", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 13}, {"font": {"color": "black"}, "group": 6, "id": 6063570896, "label": "persName", "level": 6, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 6, "id": 6063560192, "label": "persName", "level": 6, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 6, "id": 6063559904, "label": "persName", "level": 6, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 6, "id": 6063561008, "label": "persName", "level": 6, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 5, "id": 6063561872, "label": "publisher", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 5, "id": 6063556592, "label": "distributor", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 5, "id": 6063560528, "label": "date", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 5, "id": 6063563456, "label": "availability", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 4, "id": 6063570416, "label": "appInfo", "level": 4, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 7}, {"font": {"color": "black"}, "group": 5, "id": 6063565088, "label": "application", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 4}, {"font": {"color": "black"}, "group": 6, "id": 6063570752, "label": "name", "level": 6, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 4, "id": 6063563312, "label": "work", "level": 4, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 9}, {"font": {"color": "black"}, "group": 5, "id": 6063570464, "label": "title", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}, {"font": {"color": "black"}, "group": 5, "id": 6063554912, "label": "identifier", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 0}, {"font": {"color": "black"}, "group": 5, "id": 6063556496, "label": "composer", "level": 5, "scaling": {"label": {"enabled": true}}, "shape": "dot", "size": 10, "value": 1}]);
+        edges = new vis.DataSet([{"arrows": "to", "from": 5765406800, "id": "5765406800_meiHead|5766351888_fileDesc", "to": 5766351888, "weight": 1}, {"arrows": "to", "from": 5765406800, "id": "5765406800_meiHead|6063570848_encodingDesc", "to": 6063570848, "weight": 1}, {"arrows": "to", "from": 5765406800, "id": "5765406800_meiHead|6063562256_workList", "to": 6063562256, "weight": 1}, {"arrows": "to", "from": 5766351888, "id": "5766351888_fileDesc|6074152464_titleStmt", "to": 6074152464, "weight": 1}, {"arrows": "to", "from": 5766351888, "id": "5766351888_fileDesc|6063560816_pubStmt", "to": 6063560816, "weight": 1}, {"arrows": "to", "from": 6074152464, "id": "6074152464_titleStmt|5766433232_title", "to": 5766433232, "weight": 1}, {"arrows": "to", "from": 6074152464, "id": "6074152464_titleStmt|6063561152_respStmt", "to": 6063561152, "weight": 1}, {"arrows": "to", "from": 6063561152, "id": "6063561152_respStmt|6063570896_persName", "to": 6063570896, "weight": 1}, {"arrows": "to", "from": 6063561152, "id": "6063561152_respStmt|6063560192_persName", "to": 6063560192, "weight": 1}, {"arrows": "to", "from": 6063561152, "id": "6063561152_respStmt|6063559904_persName", "to": 6063559904, "weight": 1}, {"arrows": "to", "from": 6063561152, "id": "6063561152_respStmt|6063561008_persName", "to": 6063561008, "weight": 1}, {"arrows": "to", "from": 6063560816, "id": "6063560816_pubStmt|6063561872_publisher", "to": 6063561872, "weight": 1}, {"arrows": "to", "from": 6063560816, "id": "6063560816_pubStmt|6063556592_distributor", "to": 6063556592, "weight": 1}, {"arrows": "to", "from": 6063560816, "id": "6063560816_pubStmt|6063560528_date", "to": 6063560528, "weight": 1}, {"arrows": "to", "from": 6063560816, "id": "6063560816_pubStmt|6063563456_availability", "to": 6063563456, "weight": 1}, {"arrows": "to", "from": 6063570848, "id": "6063570848_encodingDesc|6063570416_appInfo", "to": 6063570416, "weight": 1}, {"arrows": "to", "from": 6063570416, "id": "6063570416_appInfo|6063565088_application", "to": 6063565088, "weight": 1}, {"arrows": "to", "from": 6063565088, "id": "6063565088_application|6063570752_name", "to": 6063570752, "weight": 1}, {"arrows": "to", "from": 6063562256, "id": "6063562256_workList|6063563312_work", "to": 6063563312, "weight": 1}, {"arrows": "to", "from": 6063563312, "id": "6063563312_work|6063570464_title", "to": 6063570464, "weight": 1}, {"arrows": "to", "from": 6063563312, "id": "6063563312_work|6063554912_identifier", "to": 6063554912, "weight": 1}, {"arrows": "to", "from": 6063563312, "id": "6063563312_work|6063556496_composer", "to": 6063556496, "weight": 1}]);
+
+        // adding nodes and edges to the graph
+        data = {nodes: nodes, edges: edges};
+
+        var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": false,
+            "type": "continuous"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+        
+        
+
+        
+
+        network = new vis.Network(container, data, options);
+	 
+        
+
+
+        
+
+        return network;
+
+    }
+
+    drawGraph();
+
+</script>
+</body>
+</html>
